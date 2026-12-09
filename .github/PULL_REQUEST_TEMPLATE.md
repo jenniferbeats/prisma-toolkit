@@ -6,12 +6,13 @@
 (graph-query, ctx_search), el taller, las skills, la biblioteca estándar o una dependencia ya
 instalada. Si nada servía, dónde se buscó. Escribirlo obliga a buscar (AB#526). -->
 
-Closes #
 AB#
-<!-- Opciones de trazabilidad según contract/protocols/git.md:
-- Closes #N (o Fixes #N, Resolves #N, Relates to #N, Parte de #N)
-- **Sin issue:** <razón explícita de por qué no requiere issue>
-- AB#N: la Task de Azure; con ella la integración enlaza el PR en la Task
+<!-- Opciones de trazabilidad según contract/partes/git.md:
+- AB#N: la Task de Azure; con ella la integración enlaza el PR en la Task, y basta
+  (AB#2965, 5-dic-2026): no se crea un issue que solo copie la Task
+- Closes #N (o Fixes #N, Resolves #N, Relates to #N, Parte de #N): solo si hay tarjeta
+  agent-task/v1 o el trabajo vive en un issue
+- **Sin issue:** <razón explícita>, si el PR no tiene item ni issue
 - **Sin Task:** <razón explícita de por qué no hay Task en Azure>; no vale para un pedido
   directo de Jennifer, que lleva su Task (contract/partes/git.md)
 -->
