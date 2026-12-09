@@ -1,8 +1,10 @@
 name: tarea
-# Ningún issue sin Task de Azure (decidido por Jennifer el 11-oct-2026, opción B). Un issue sin la línea
-# `azure_task: N` recibe la etiqueta no-task y un comentario con el arreglo; cuando la tiene, la etiqueta se
-# quita. No impide crear el issue: lo marca. El camino que lo evita es `azure-lite tarjeta crear` (opción A).
-# Corre en el Mini y no gasta minutos de Actions; dura segundos y, si el Mini está apagado, espera en la cola.
+# Ningún issue sin Task de Azure (decidido por Jennifer el 11-oct-2026, opción B). Un issue que no nombra
+# ningún item de Azure, ni con la línea `azure_task: N` ni con un `AB#N` en el cuerpo, recibe la etiqueta
+# no-task y un comentario con el arreglo; cuando lo nombra, la etiqueta se quita. Antes solo valía la línea,
+# y un issue con su AB#N quedaba marcado en falso (Jennifer, 5-dic-2026, Proposal AB#2965).
+# No impide crear el issue: lo marca. El camino que lo evita es `azure-lite tarjeta crear` (opción A).
+# En este repo corre en los runners de GitHub (ubuntu-latest), no en el Mini como en los demás; dura segundos.
 
 on:
   issues:
@@ -31,15 +33,17 @@ jobs:
           export PATH="/opt/homebrew/bin:$PATH"
           marcada=false
           case ",$ETIQUETAS," in *,no-task,*) marcada=true ;; esac
-          if printf '%s\n' "$CUERPO" | tr -d '\r' | grep -Eq '^azure_task:[[:space:]]*[0-9]+[[:space:]]*$'; then
+          cuerpo=$(printf '%s\n' "$CUERPO" | tr -d '\r')
+          if printf '%s\n' "$cuerpo" | grep -Eq '^azure_task:[[:space:]]*[0-9]+[[:space:]]*$' \
+            || printf '%s\n' "$cuerpo" | grep -Eq '(^|[^[:alnum:]_])AB#[0-9]+'; then
             if [ "$marcada" = true ]; then gh issue edit "$NUMERO" --remove-label no-task; fi
             exit 0
           fi
           if [ "$marcada" = true ]; then exit 0; fi
           gh label create no-task --color B60205 --description "Issue sin Task de Azure" 2>/dev/null || true
           gh issue edit "$NUMERO" --add-label no-task
-          gh issue comment "$NUMERO" --body "Este issue no tiene Task de Azure: ningún issue sin Task ni madre (decisión de Jennifer, 11-oct-2026), y el corredor no lo toma hasta que la tenga.
+          gh issue comment "$NUMERO" --body "Este issue no nombra ningún item de Azure: ningún issue sin Task ni madre (decisión de Jennifer, 11-oct-2026), y el corredor no lo toma hasta que la tenga.
 
-          **Para arreglarlo:** crea la Task bajo su Story, PoC o Bug con \`azure-lite crear Task --padre <madre> --issue <url de este issue>\` y agrega \`azure_task: <N>\` y \`azure_story: <madre>\` al frontmatter del issue. La etiqueta se quita sola al editarlo.
+          **Para arreglarlo:** si su item ya existe, nómbralo con \`AB#<N>\` en el cuerpo. Si no, crea la Task bajo su Story, PoC o Bug con \`azure-lite crear Task --padre <madre> --issue <url de este issue>\` y agrega \`azure_task: <N>\` y \`azure_story: <madre>\` al frontmatter del issue. La etiqueta se quita sola al editarlo.
 
           **Para el próximo:** \`azure-lite tarjeta crear\` hace la Task primero y después el issue, con la tarjeta completa."
