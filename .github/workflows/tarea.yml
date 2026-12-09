@@ -4,7 +4,7 @@ name: tarea
 # no-task y un comentario con el arreglo; cuando lo nombra, la etiqueta se quita. Antes solo valía la línea,
 # y un issue con su AB#N quedaba marcado en falso (Jennifer, 5-dic-2026, Proposal AB#2965).
 # No impide crear el issue: lo marca. El camino que lo evita es `azure-lite tarjeta crear` (opción A).
-# Corre en el Mini y no gasta minutos de Actions; dura segundos y, si el Mini está apagado, espera en la cola.
+# En este repo corre en los runners de GitHub (ubuntu-latest), no en el Mini como en los demás; dura segundos.
 
 on:
   issues:
